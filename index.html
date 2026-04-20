@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor del Rosal — AI educator | Chief AI Officer</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Victor del Rosal — AI educator | Chief AI Officer" />
+  <meta property="og:description" content="I help organisations and professionals understand, adopt, and apply AI through education, strategy, and hands-on innovation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="" />
+  <!-- Add og:image later: 1200x630 PNG matching dark theme -->
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Victor del Rosal — AI educator | Chief AI Officer" />
+  <meta name="twitter:description" content="I help organisations and professionals understand, adopt, and apply AI through education, strategy, and hands-on innovation." />
+
+  <!-- Favicon -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🤖</text></svg>'>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020a18;
+      --bg-grad: linear-gradient(170deg, #020a18 0%, #041028 40%, #06142e 70%, #020a18 100%);
+      --surface: rgba(8,24,56,0.85);
+      --border: rgba(0,170,255,0.12);
+      --border-glow: rgba(0,170,255,0.3);
+      --text: #d0e0f0;
+      --text-bright: #e8f0ff;
+      --text-dim: #6888aa;
+      --neon: #00aaff;
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --amber: #ffaa00;
+      --red: #ff4466;
+      --purple: #aa66ff;
+    }
+
+    html.light {
+      --bg: #f4f7fb;
+      --bg-grad: linear-gradient(170deg, #f4f7fb 0%, #eaf1f8 40%, #e2ebf5 70%, #f4f7fb 100%);
+      --surface: rgba(255,255,255,0.85);
+      --border: rgba(0,120,200,0.15);
+      --border-glow: rgba(0,120,200,0.25);
+      --text: #1e2a3a;
+      --text-bright: #0b1220;
+      --text-dim: #5c6f85;
+      --neon: #0077cc;
+      --cyan: #0099cc;
+      --green: #00aa66;
+      --amber: #cc8800;
+      --red: #cc3344;
+      --purple: #7a55cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background: var(--bg-grad);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--neon);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 6px var(--cyan);
+    }
+
+    /* Background grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Orbs */
+    .orb {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.08;
+      z-index: 0;
+      animation: float 30s infinite linear;
+    }
+
+    .orb.one { background: var(--neon); top: 10%; left: -10%; }
+    .orb.two { background: var(--purple); bottom: 10%; right: -10%; }
+    .orb.three { background: var(--green); top: 50%; right: -15%; }
+
+    @keyframes float {
+      0% { transform: translate(0,0); }
+      50% { transform: translate(50px, -50px); }
+      100% { transform: translate(0,0); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(10,20,40,0.5);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .controls button {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      margin-left: 6px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin: 0 0 10px;
+      color: var(--text-bright);
+    }
+
+    .role {
+      color: var(--neon);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 600px;
+    }
+
+    .cta {
+      margin-top: 25px;
+      display: inline-block;
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .section {
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 16px;
+    }
+
+    .section-body {
+      padding: 0 16px 16px;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0;
+      color: var(--text-dim);
+    }
+  </style>
+
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.classList.add('light');
+    })();
+  </script>
+</head>
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+
+<header>
+  <div class="header-inner">
+    <div>Victor del Rosal</div>
+    <div class="controls">
+      <button onclick="toggleTheme()" title="Toggle theme">☀️</button>
+      <button onclick="toggleAll()" title="Collapse/Expand all">⇅</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h1>Victor del Rosal</h1>
+    <div class="role">AI educator | Chief AI Officer, fiveinnolabs | lecturer, Masters in AI for Business</div>
+    <p>I work at the intersection of AI, business, and education to help people and organisations make sense of what’s changing — and act on it.</p>
+    <a href="#" class="cta">Collaborate with me</a>
+  </section>
+
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span>1. What I do</span><span>+</span>
+    </div>
+    <div class="section-body">
+      I help organisations and professionals understand, adopt, and apply AI through education, strategy, and hands-on innovation.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span>2. Teaching & education</span><span>+</span>
+    </div>
+    <div class="section-body">
+      Lecturer in AI for Business at the National College of Ireland and UCD Professional Academy.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span>3. AI strategy & advisory</span><span>+</span>
+    </div>
+    <div class="section-body">
+      Working with organisations to design and implement AI strategies that are practical and grounded.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span>4. Writing & ideas</span><span>+</span>
+    </div>
+    <div class="section-body">
+      Author of Disruption: Emerging Technologies and the Future of Work, used as a university textbook internationally.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span>5. Get in touch</span><span>+</span>
+    </div>
+    <div class="section-body">
+      Open to collaboration. Reach out via LinkedIn or email.
+    </div>
+  </div>
+
+  <footer>
+    Victor del Rosal — 2026 — Built with the AI Badge
+  </footer>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    document.documentElement.classList.toggle('light');
+    localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  }
+
+  function toggleSection(el) {
+    const body = el.nextElementSibling;
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function toggleAll() {
+    document.querySelectorAll('.section-body').forEach(el => {
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
